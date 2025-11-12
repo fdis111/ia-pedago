@@ -1,0 +1,28 @@
+metadata:
+  name: feedback_studio
+  version: 0.1.0
+  description: Générer un feedback structuré par critère de barème.
+variables:
+  - criteres
+  - soumission
+  - score_propose
+output:
+  format: json
+  schema:
+    type: object
+    properties:
+      feedback_global: { type: string }
+      criteres:
+        type: array
+        items:
+          type: object
+          properties:
+            nom: { type: string }
+            commentaire: { type: string }
+            ameliorations: { type: array, items: { type: string } }
+            ressources: { type: array, items: { type: string } }
+      validation_humaine: { type: boolean }
+instructions:
+  - "Adopte un ton bienveillant et actionnable."
+  - "Justifie chaque recommandation."
+  - "Propose une ressource additionnelle contextualisée."

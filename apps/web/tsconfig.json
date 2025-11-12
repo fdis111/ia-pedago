@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "jsx": "preserve",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "moduleResolution": "Node",
+    "noEmit": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@ia-pedago/ui": ["../../packages/ui/src"],
+      "@ia-pedago/sdk": ["../../packages/sdk/src"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "**/*.cjs"],
+  "exclude": ["node_modules"]
+}

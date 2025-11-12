@@ -1,0 +1,199 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model tenants {
+  id           String        @id @default(uuid())
+  name         String
+  region       String
+  created_at   DateTime      @default(now())
+  users        users[]
+  courses      courses[]
+  cohorts      cohorts[]
+  alerts       alerts[]
+  resources    resources[]
+  badges       badges[]
+  certificates certificates[]
+  ai_logs      ai_logs[]
+}
+
+model users {
+  id          String         @id @default(uuid())
+  tenant_id   String
+  email       String         @unique
+  hash        String
+  first_name  String
+  last_name   String
+  role        String
+  locale      String?        @default("fr")
+  time_zone   String?        @default("Europe/Paris")
+  created_at  DateTime       @default(now())
+  tenant      tenants        @relation(fields: [tenant_id], references: [id])
+  submissions submissions[]
+  certificates certificates[]
+  attendance   attendance[]
+  enrollments  enrollments[]
+  resources    resources[]    @relation("ResourceOwner")
+}
+
+model courses {
+  id         String    @id @default(uuid())
+  tenant_id  String
+  title      String
+  summary    String
+  status     String
+  created_at DateTime  @default(now())
+  tenant     tenants   @relation(fields: [tenant_id], references: [id])
+  modules    modules[]
+  certificates certificates[]
+}
+
+model modules {
+  id           String     @id @default(uuid())
+  course_id    String
+  type         String
+  title        String
+  duration_min Int
+  order_no     Int
+  course       courses    @relation(fields: [course_id], references: [id])
+  activities   activities[]
+}
+
+model activities {
+  id         String      @id @default(uuid())
+  module_id  String
+  kind       String
+  title      String
+  content    Json
+  max_score  Int?
+  metadata   Json?
+  module     modules     @relation(fields: [module_id], references: [id])
+  submissions submissions[]
+  rubrics     rubrics[]
+}
+
+model cohorts {
+  id         String       @id @default(uuid())
+  tenant_id  String
+  name       String
+  start_date DateTime
+  end_date   DateTime
+  tenant     tenants      @relation(fields: [tenant_id], references: [id])
+  enrollments enrollments[]
+  attendance  attendance[]
+}
+
+model enrollments {
+  id             String  @id @default(uuid())
+  cohort_id      String
+  user_id        String
+  role_in_cohort String
+  cohort         cohorts @relation(fields: [cohort_id], references: [id])
+  user           users   @relation(fields: [user_id], references: [id])
+}
+
+model attendance {
+  id           String   @id @default(uuid())
+  cohort_id    String
+  user_id      String
+  session_date DateTime
+  present      Boolean
+  cohort       cohorts  @relation(fields: [cohort_id], references: [id])
+  user         users    @relation(fields: [user_id], references: [id])
+}
+
+model submissions {
+  id          String    @id @default(uuid())
+  activity_id String
+  user_id     String
+  payload     Json
+  created_at  DateTime  @default(now())
+  activity    activities @relation(fields: [activity_id], references: [id])
+  user        users      @relation(fields: [user_id], references: [id])
+  grades      grades[]
+}
+
+model rubrics {
+  id          String     @id @default(uuid())
+  activity_id String
+  name        String
+  criteria    Json
+  activity    activities @relation(fields: [activity_id], references: [id])
+  grades      grades[]
+}
+
+model grades {
+  id              String      @id @default(uuid())
+  submission_id   String
+  rubric_id       String?
+  score           Decimal
+  ai_assisted     Boolean
+  human_validated Boolean
+  feedback        String?
+  created_at      DateTime    @default(now())
+  submission      submissions @relation(fields: [submission_id], references: [id])
+  rubric          rubrics?    @relation(fields: [rubric_id], references: [id])
+}
+
+model ai_logs {
+  id         String   @id @default(uuid())
+  tenant_id  String
+  actor_id   String
+  model      String
+  prompt_ref String
+  input      Json
+  output     Json
+  confidence Decimal?
+  guardrails Json?
+  created_at DateTime @default(now())
+  tenant     tenants  @relation(fields: [tenant_id], references: [id])
+}
+
+model alerts {
+  id         String   @id @default(uuid())
+  tenant_id  String
+  severity   String
+  kind       String
+  subject_id String?
+  details    Json
+  created_at DateTime @default(now())
+  tenant     tenants  @relation(fields: [tenant_id], references: [id])
+}
+
+model resources {
+  id         String   @id @default(uuid())
+  tenant_id  String
+  owner_id   String
+  kind       String
+  title      String
+  url        String
+  metadata   Json?
+  tenant     tenants @relation(fields: [tenant_id], references: [id])
+  owner      users   @relation("ResourceOwner", fields: [owner_id], references: [id])
+}
+
+model badges {
+  id          String   @id @default(uuid())
+  tenant_id   String
+  name        String
+  description String
+  criteria    Json
+  tenant      tenants @relation(fields: [tenant_id], references: [id])
+}
+
+model certificates {
+  id         String   @id @default(uuid())
+  tenant_id  String
+  user_id    String
+  course_id  String
+  issued_at  DateTime @default(now())
+  verify_code String
+  tenant     tenants @relation(fields: [tenant_id], references: [id])
+  user       users   @relation(fields: [user_id], references: [id])
+  course     courses @relation(fields: [course_id], references: [id])
+}
