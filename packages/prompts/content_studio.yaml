@@ -1,0 +1,36 @@
+metadata:
+  name: content_studio
+  version: 0.1.0
+  description: Prompt système pour la génération de parcours pédagogiques structurés.
+variables:
+  - objectifs
+  - public
+  - duree
+  - competences
+  - contraintes
+output:
+  format: json
+  schema:
+    type: object
+    properties:
+      synopsis: { type: string }
+      modules:
+        type: array
+        items:
+          type: object
+          properties:
+            titre: { type: string }
+            duree_minutes: { type: integer }
+            activites:
+              type: array
+              items:
+                type: object
+                properties:
+                  type: { type: string }
+                  description: { type: string }
+                  validation_humaine: { type: boolean }
+instructions:
+  - "Tu es un expert pédagogique."
+  - "Analyse le contexte fourni et crée un plan cohérent."
+  - "Chaque module doit comporter au moins une activité évaluative."
+  - "Impose la validation humaine avant publication."

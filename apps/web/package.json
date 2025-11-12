@@ -1,0 +1,40 @@
+{
+  "name": "@ia-pedago/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "echo 'Linting handled via shared config'",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@headlessui/react": "^1.7.17",
+    "@ia-pedago/sdk": "workspace:*",
+    "@ia-pedago/ui": "workspace:*",
+    "@radix-ui/react-tooltip": "^1.1.2",
+    "@tanstack/react-query": "^5.33.0",
+    "clsx": "^2.1.0",
+    "lucide-react": "^0.387.0",
+    "next": "15.0.0-canary.16",
+    "next-intl": "^3.14.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-hook-form": "^7.52.0",
+    "recharts": "^2.7.2",
+    "zustand": "^4.5.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.1",
+    "@tailwindcss/typography": "^0.5.12",
+    "@types/node": "^20.14.9",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.39",
+    "tailwindcss": "^3.4.7",
+    "typescript": "^5.4.5"
+  }
+}

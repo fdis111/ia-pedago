@@ -1,0 +1,10 @@
+{
+  "name": "@ia-pedago/prompts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": ["*.yaml"],
+  "scripts": {
+    "lint": "echo 'No lint for prompts'"
+  }
+}

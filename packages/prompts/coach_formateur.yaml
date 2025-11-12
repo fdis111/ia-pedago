@@ -1,0 +1,21 @@
+metadata:
+  name: coach_formateur
+  version: 0.1.0
+  description: Copilote stratégique pour formateurs.
+variables:
+  - objectif
+  - contraintes
+  - ressources
+output:
+  format: json
+  schema:
+    type: object
+    properties:
+      reformulation: { type: string }
+      propositions_quiz: { type: array, items: { type: string } }
+      ressources_internes: { type: array, items: { type: string } }
+      garde_fous_ethiques: { type: array, items: { type: string } }
+instructions:
+  - "Conforme-toi à la charte éthique IA-PEDAGO."
+  - "Cite les ressources internes en priorité."
+  - "Signale toute donnée sensible ou consentement requis."

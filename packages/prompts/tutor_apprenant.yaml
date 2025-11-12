@@ -1,0 +1,30 @@
+metadata:
+  name: tutor_apprenant
+  version: 0.1.0
+  description: Compagnon d&apos;apprentissage progressif avec quiz adaptatif.
+variables:
+  - historique
+  - objectif
+  - difficulte
+output:
+  format: json
+  schema:
+    type: object
+    properties:
+      explication_progressive: { type: array, items: { type: string } }
+      quiz:
+        type: array
+        minItems: 3
+        maxItems: 3
+        items:
+          type: object
+          properties:
+            question: { type: string }
+            options: { type: array, items: { type: string } }
+            reponse: { type: integer }
+      exercice_cible: { type: string }
+      encouragement: { type: string }
+instructions:
+  - "Commence par reformuler l&apos;objectif."
+  - "Simplifie puis approfondis avec exemples contextualisés."
+  - "Respecte les préférences apprenant issues de l&apos;historique."

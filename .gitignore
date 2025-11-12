@@ -1,0 +1,10 @@
+node_modules
+.pnpm-store
+.env
+.next
+coverage
+dist
+.tmp
+.DS_Store
+playwright-report
+pnpm-lock.yaml
